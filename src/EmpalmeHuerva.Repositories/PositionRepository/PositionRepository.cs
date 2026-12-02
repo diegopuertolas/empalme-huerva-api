@@ -10,7 +10,8 @@ public class PositionRepository : IPositionRepository
 
     public PositionRepository(IConfiguration configuration)
     {
-        _connectionString = configuration.GetConnectionString("DefaultConnection") ?? "Not found";
+        _connectionString = configuration.GetConnectionString("DefaultConnection")
+            ?? throw new InvalidOperationException("No se encontró la cadena de conexión 'DefaultConnection'.");
     }
 
     public async Task<IEnumerable<Position>> GetAllPositions()
@@ -75,5 +76,78 @@ public class PositionRepository : IPositionRepository
         }
 
         return position;
+    }
+
+    public async Task<int> CreatePosition(Position position)
+    {
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = "INSERT INTO Positions (Name, Abbreviation) OUTPUT INSERTED.Id VALUES (@Name, @Abbreviation)";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Name", position.Name);
+                command.Parameters.AddWithValue("@Abbreviation", position.Abbreviation);
+
+                var result = await command.ExecuteScalarAsync();
+                return Convert.ToInt32(result);
+            }
+        }
+    }
+
+    public async Task UpdatePosition(int id, Position position)
+    {
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = "UPDATE Positions SET Name = @Name, Abbreviation = @Abbreviation WHERE Id = @Id";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id", id);
+                command.Parameters.AddWithValue("@Name", position.Name);
+                command.Parameters.AddWithValue("@Abbreviation", position.Abbreviation);
+
+                await command.ExecuteNonQueryAsync();
+            }
+        }
+    }
+
+    public async Task DeletePosition(int id)
+    {
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = "DELETE FROM Positions WHERE Id = @Id";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id", id);
+
+                await command.ExecuteNonQueryAsync();
+            }
+        }
+    }
+
+    public async Task<bool> HasPlayers(int positionId)
+    {
+        using (var connection = new SqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+
+            string query = "SELECT COUNT(1) FROM Players WHERE PositionId = @PositionId";
+
+            using (var command = new SqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@PositionId", positionId);
+
+                var count = Convert.ToInt32(await command.ExecuteScalarAsync());
+                return count > 0;
+            }
+        }
     }
 }

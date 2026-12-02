@@ -6,7 +6,8 @@ public interface IPositionRepository
 {
     Task<IEnumerable<Position>> GetAllPositions();
     Task<Position?> GetPositionById(int id);
-    // Task CreatePosition(Position position);
-    // Task UpdatePosition(int id, Position position);
-    // Task DeletePosition(int id);
+    Task<int> CreatePosition(Position position);
+    Task UpdatePosition(int id, Position position);
+    Task DeletePosition(int id);
+    Task<bool> HasPlayers(int positionId);
 }
