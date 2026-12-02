@@ -56,7 +56,11 @@ CREATE TABLE dbo.Matches (
     GoalsFor INT NULL,
     GoalsAgainst INT NULL,
     IsHomeGame BIT NOT NULL DEFAULT 1,
-    IsPlayed BIT NOT NULL DEFAULT 0
+    IsPlayed BIT NOT NULL DEFAULT 0,
+    CoachId INT NULL,
+
+    CONSTRAINT FK_Matches_StaffMembers FOREIGN KEY (CoachId)
+        REFERENCES dbo.StaffMembers(Id) ON DELETE SET NULL
 );
 GO
 
@@ -67,6 +71,7 @@ CREATE TABLE dbo.PlayerMatchStats (
     Assists INT NOT NULL DEFAULT 0,
     YellowCards INT NOT NULL DEFAULT 0,
     WasStarter BIT NOT NULL DEFAULT 0,
+    Rating DECIMAL(4, 2) NULL,
     PlayerId INT NOT NULL,
     MatchId INT NOT NULL,
 
@@ -83,6 +88,7 @@ CREATE TABLE dbo.Fans (
     FullName NVARCHAR(120) NOT NULL,
     Email NVARCHAR(150) NOT NULL UNIQUE,
     MemberNumber INT NOT NULL UNIQUE,
+    MembershipFee DECIMAL(6, 2) NOT NULL DEFAULT 20.00,
     JoinDate DATETIMEOFFSET NOT NULL DEFAULT SYSDATETIMEOFFSET()
 );
 GO
