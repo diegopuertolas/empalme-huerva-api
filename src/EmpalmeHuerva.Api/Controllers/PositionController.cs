@@ -1,4 +1,3 @@
-using EmpalmeHuerva.Domain.Entities;
 using EmpalmeHuerva.Services.DTOs.Positions;
 using EmpalmeHuerva.Services.PositionService;
 using Microsoft.AspNetCore.Mvc;
@@ -18,13 +17,13 @@ public class PositionController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<Position>>> GetAllPositions()
+    public async Task<ActionResult<IEnumerable<PositionResponseDto>>> GetAllPositions()
     {
         return Ok(await _service.GetAllPositions());
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<Position?>> GetPositionById([FromRoute] int id)
+    public async Task<ActionResult<PositionResponseDto?>> GetPositionById([FromRoute] int id)
     {
         try
         {
@@ -41,7 +40,7 @@ public class PositionController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<Position>> CreatePosition([FromBody] PositionDto createPosition)
+    public async Task<ActionResult<PositionResponseDto>> CreatePosition([FromBody] PositionDto createPosition)
     {
         try
         {
