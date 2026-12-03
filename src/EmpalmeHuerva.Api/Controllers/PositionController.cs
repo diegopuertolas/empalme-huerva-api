@@ -17,13 +17,13 @@ public class PositionController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<PositionResponseDto>>> GetAllPositions()
+    public async Task<ActionResult<IEnumerable<PositionOutDto>>> GetAllPositions()
     {
         return Ok(await _service.GetAllPositions());
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<PositionResponseDto?>> GetPositionById([FromRoute] int id)
+    public async Task<ActionResult<PositionOutDto?>> GetPositionById([FromRoute] int id)
     {
         try
         {
@@ -40,7 +40,7 @@ public class PositionController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<PositionResponseDto>> CreatePosition([FromBody] PositionDto createPosition)
+    public async Task<ActionResult<PositionOutDto>> CreatePosition([FromBody] PositionInDto createPosition)
     {
         try
         {
@@ -55,7 +55,7 @@ public class PositionController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdatePosition([FromRoute] int id, [FromBody] PositionDto updatedPosition)
+    public async Task<IActionResult> UpdatePosition([FromRoute] int id, [FromBody] PositionInDto updatedPosition)
     {
         try
         {

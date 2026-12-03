@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace EmpalmeHuerva.Services.DTOs.Positions;
 
-public class PositionDto
+public class PositionInDto
 {
     [Required(ErrorMessage = "El nombre de la posición es obligatorio.")]
     [MaxLength(30, ErrorMessage = "El nombre de la posición no puede superar los 30 caracteres.")]

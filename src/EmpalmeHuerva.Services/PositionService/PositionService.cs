@@ -16,30 +16,30 @@ public class PositionService : IPositionService
         _mapper = mapper;
     }
 
-    public async Task<IEnumerable<PositionResponseDto>> GetAllPositions()
+    public async Task<IEnumerable<PositionOutDto>> GetAllPositions()
     {
         var positions = await _repository.GetAllPositions();
-        return _mapper.Map<IEnumerable<PositionResponseDto>>(positions);
+        return _mapper.Map<IEnumerable<PositionOutDto>>(positions);
     }
 
-    public async Task<PositionResponseDto?> GetPositionById(int id)
+    public async Task<PositionOutDto?> GetPositionById(int id)
     {
         if (id <= 0) throw new ArgumentException("El ID debe ser mayor que cero");
 
         var position = await _repository.GetPositionById(id);
-        return _mapper.Map<PositionResponseDto?>(position);
+        return _mapper.Map<PositionOutDto?>(position);
     }
     
-    public async Task<PositionResponseDto> CreatePosition(PositionDto positionDto)
+    public async Task<PositionOutDto> CreatePosition(PositionInDto positionInDto)
     {
-        var position = _mapper.Map<Position>(positionDto);
+        var position = _mapper.Map<Position>(positionInDto);
 
         position.Id = await _repository.CreatePosition(position);
         
-        return _mapper.Map<PositionResponseDto>(position);        
+        return _mapper.Map<PositionOutDto>(position);        
     }
 
-    public async Task UpdatePosition(int id, PositionDto positionDto)
+    public async Task UpdatePosition(int id, PositionInDto positionInDto)
     {
         if (id <= 0) throw new ArgumentException("El ID debe ser mayor que cero.");
 
@@ -47,7 +47,7 @@ public class PositionService : IPositionService
 
         if (existing is null) throw new KeyNotFoundException($"No existe una posición con ID: {id}.");
 
-        _mapper.Map(positionDto, existing);
+        _mapper.Map(positionInDto, existing);
 
         await _repository.UpdatePosition(id, existing);
     }

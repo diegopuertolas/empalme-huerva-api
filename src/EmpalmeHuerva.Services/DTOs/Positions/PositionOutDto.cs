@@ -1,6 +1,6 @@
 namespace EmpalmeHuerva.Services.DTOs.Positions;
 
-public class PositionResponseDto
+public class PositionOutDto
 {
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
