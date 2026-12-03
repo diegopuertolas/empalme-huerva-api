@@ -5,9 +5,9 @@ namespace EmpalmeHuerva.Services.PositionService;
 
 public interface IPositionService
 {
-    Task<IEnumerable<Position>> GetAllPositions();
-    Task<Position?> GetPositionById(int id);
-    Task<Position> CreatePosition(PositionDto createPositionDto);
+    Task<IEnumerable<PositionResponseDto>> GetAllPositions();
+    Task<PositionResponseDto?> GetPositionById(int id);
+    Task<PositionResponseDto> CreatePosition(PositionDto createPositionDto);
     Task UpdatePosition(int id, PositionDto positionDto);
     Task DeletePosition(int id);
 }

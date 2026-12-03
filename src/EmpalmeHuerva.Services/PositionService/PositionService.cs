@@ -16,25 +16,27 @@ public class PositionService : IPositionService
         _mapper = mapper;
     }
 
-    public async Task<IEnumerable<Position>> GetAllPositions()
+    public async Task<IEnumerable<PositionResponseDto>> GetAllPositions()
     {
-        return await _repository.GetAllPositions();
+        var positions = await _repository.GetAllPositions();
+        return _mapper.Map<IEnumerable<PositionResponseDto>>(positions);
     }
 
-    public async Task<Position?> GetPositionById(int id)
+    public async Task<PositionResponseDto?> GetPositionById(int id)
     {
         if (id <= 0) throw new ArgumentException("El ID debe ser mayor que cero");
 
-        return await _repository.GetPositionById(id);
+        var position = await _repository.GetPositionById(id);
+        return _mapper.Map<PositionResponseDto?>(position);
     }
     
-    public async Task<Position> CreatePosition(PositionDto positionDto)
+    public async Task<PositionResponseDto> CreatePosition(PositionDto positionDto)
     {
         var position = _mapper.Map<Position>(positionDto);
 
         position.Id = await _repository.CreatePosition(position);
         
-        return position;        
+        return _mapper.Map<PositionResponseDto>(position);        
     }
 
     public async Task UpdatePosition(int id, PositionDto positionDto)
@@ -45,10 +47,9 @@ public class PositionService : IPositionService
 
         if (existing is null) throw new KeyNotFoundException($"No existe una posición con ID: {id}.");
 
-        var position = _mapper.Map<Position>(positionDto);
-        position.Id = id;
+        _mapper.Map(positionDto, existing);
 
-        await _repository.UpdatePosition(id, position);
+        await _repository.UpdatePosition(id, existing);
     }
 
     public async Task DeletePosition(int id)
