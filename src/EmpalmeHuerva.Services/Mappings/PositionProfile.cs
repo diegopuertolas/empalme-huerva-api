@@ -11,5 +11,7 @@ public class PositionProfile : Profile
         CreateMap<PositionDto, Position>()
             .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name.Trim()))
             .ForMember(dest => dest.Abbreviation, opt => opt.MapFrom(src => src.Abbreviation.Trim().ToUpper()));
+        
+        CreateMap<Position, PositionResponseDto>();
     }
 }
