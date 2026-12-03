@@ -1,7 +1,10 @@
+using EmpalmeHuerva.Repositories.Data;
 using EmpalmeHuerva.Repositories.PositionRepository;
 using EmpalmeHuerva.Services.PositionService;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddSingleton<IDbConnectionFactory, DbConnectionFactory>();
 
 builder.Services.AddScoped<IPositionRepository, PositionRepository>();
 builder.Services.AddScoped<IPositionService, PositionService>();
