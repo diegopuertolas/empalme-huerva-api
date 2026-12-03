@@ -1,5 +1,6 @@
 using EmpalmeHuerva.Repositories.Data;
 using EmpalmeHuerva.Repositories.Positions;
+using EmpalmeHuerva.Repositories.StaffMembers;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
@@ -9,6 +10,7 @@ public static class RepositoryExtensions
     {
         services.AddSingleton<IDbConnectionFactory, DbConnectionFactory>();
         services.AddScoped<IPositionRepository, PositionRepository>();
+        services.AddScoped<IStaffMemberRepository, StaffMemberRepository>();
 
         return services;
     }
