@@ -1,3 +1,4 @@
+using AutoMapper;
 using EmpalmeHuerva.Domain.Entities;
 using EmpalmeHuerva.Repositories.PositionRepository;
 using EmpalmeHuerva.Services.DTOs.Positions;
@@ -7,10 +8,12 @@ namespace EmpalmeHuerva.Services.PositionService;
 public class PositionService : IPositionService
 {
     private readonly IPositionRepository _repository;
+    private readonly IMapper _mapper;
 
-    public PositionService(IPositionRepository repository)
+    public PositionService(IPositionRepository repository, IMapper mapper)
     {
         _repository = repository;
+        _mapper = mapper;
     }
 
     public async Task<IEnumerable<Position>> GetAllPositions()
@@ -27,13 +30,10 @@ public class PositionService : IPositionService
     
     public async Task<Position> CreatePosition(PositionDto positionDto)
     {
-        var position = new Position
-        {
-            Name = positionDto.Name.Trim(),
-            Abbreviation = positionDto.Abbreviation.Trim().ToUpper()
-        };
+        var position = _mapper.Map<Position>(positionDto);
 
         position.Id = await _repository.CreatePosition(position);
+        
         return position;        
     }
 
@@ -45,12 +45,8 @@ public class PositionService : IPositionService
 
         if (existing is null) throw new KeyNotFoundException($"No existe una posición con ID: {id}.");
 
-        var position = new Position
-        {
-            Id = id,
-            Name = positionDto.Name.Trim(),
-            Abbreviation = positionDto.Abbreviation.Trim().ToUpper()
-        };
+        var position = _mapper.Map<Position>(positionDto);
+        position.Id = id;
 
         await _repository.UpdatePosition(id, position);
     }
