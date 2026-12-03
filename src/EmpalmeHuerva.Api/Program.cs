@@ -1,16 +1,9 @@
-using EmpalmeHuerva.Repositories.Data;
-using EmpalmeHuerva.Repositories.PositionRepository;
-using EmpalmeHuerva.Services.Mappings;
-using EmpalmeHuerva.Services.PositionService;
-
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSingleton<IDbConnectionFactory, DbConnectionFactory>();
+builder.Services
+    .AddRepositories()
+    .AddServices();
 
-builder.Services.AddScoped<IPositionRepository, PositionRepository>();
-builder.Services.AddScoped<IPositionService, PositionService>();
-
-builder.Services.AddAutoMapper(typeof(PositionProfile).Assembly);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
