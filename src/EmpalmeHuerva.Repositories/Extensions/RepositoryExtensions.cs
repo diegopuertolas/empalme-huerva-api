@@ -1,9 +1,9 @@
 using EmpalmeHuerva.Repositories.Data;
-using EmpalmeHuerva.Repositories.PositionRepository;
+using EmpalmeHuerva.Repositories.Positions;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
-public static class RepositoryExtension
+public static class RepositoryExtensions
 {
     public static IServiceCollection AddRepositories(this IServiceCollection services)
     {

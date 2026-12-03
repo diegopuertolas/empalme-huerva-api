@@ -1,9 +1,9 @@
 using AutoMapper;
 using EmpalmeHuerva.Domain.Entities;
-using EmpalmeHuerva.Repositories.PositionRepository;
+using EmpalmeHuerva.Repositories.Positions;
 using EmpalmeHuerva.Services.DTOs.Positions;
 
-namespace EmpalmeHuerva.Services.PositionService;
+namespace EmpalmeHuerva.Services.Positions;
 
 public class PositionService : IPositionService
 {

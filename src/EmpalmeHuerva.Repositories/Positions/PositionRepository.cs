@@ -2,7 +2,7 @@ using EmpalmeHuerva.Domain.Entities;
 using EmpalmeHuerva.Repositories.Data;
 using Microsoft.Data.SqlClient;
 
-namespace EmpalmeHuerva.Repositories.PositionRepository;
+namespace EmpalmeHuerva.Repositories.Positions;
 
 public class PositionRepository : IPositionRepository
 {

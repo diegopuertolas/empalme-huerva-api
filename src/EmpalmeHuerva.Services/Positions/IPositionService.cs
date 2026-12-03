@@ -1,6 +1,6 @@
 using EmpalmeHuerva.Services.DTOs.Positions;
 
-namespace EmpalmeHuerva.Services.PositionService;
+namespace EmpalmeHuerva.Services.Positions;
 
 public interface IPositionService
 {

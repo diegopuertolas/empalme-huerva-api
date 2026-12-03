@@ -1,5 +1,5 @@
 using EmpalmeHuerva.Services.DTOs.Positions;
-using EmpalmeHuerva.Services.PositionService;
+using EmpalmeHuerva.Services.Positions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 
