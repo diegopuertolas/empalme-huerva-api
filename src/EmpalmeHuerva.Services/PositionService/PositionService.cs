@@ -1,3 +1,4 @@
+using AutoMapper;
 using EmpalmeHuerva.Domain.Entities;
 using EmpalmeHuerva.Repositories.PositionRepository;
 using EmpalmeHuerva.Services.DTOs.Positions;
@@ -7,37 +8,38 @@ namespace EmpalmeHuerva.Services.PositionService;
 public class PositionService : IPositionService
 {
     private readonly IPositionRepository _repository;
+    private readonly IMapper _mapper;
 
-    public PositionService(IPositionRepository repository)
+    public PositionService(IPositionRepository repository, IMapper mapper)
     {
         _repository = repository;
+        _mapper = mapper;
     }
 
-    public async Task<IEnumerable<Position>> GetAllPositions()
+    public async Task<IEnumerable<PositionOutDto>> GetAllPositions()
     {
-        return await _repository.GetAllPositions();
+        var positions = await _repository.GetAllPositions();
+        return _mapper.Map<IEnumerable<PositionOutDto>>(positions);
     }
 
-    public async Task<Position?> GetPositionById(int id)
+    public async Task<PositionOutDto?> GetPositionById(int id)
     {
         if (id <= 0) throw new ArgumentException("El ID debe ser mayor que cero");
 
-        return await _repository.GetPositionById(id);
+        var position = await _repository.GetPositionById(id);
+        return _mapper.Map<PositionOutDto?>(position);
     }
     
-    public async Task<Position> CreatePosition(PositionDto positionDto)
+    public async Task<PositionOutDto> CreatePosition(PositionInDto positionInDto)
     {
-        var position = new Position
-        {
-            Name = positionDto.Name.Trim(),
-            Abbreviation = positionDto.Abbreviation.Trim().ToUpper()
-        };
+        var position = _mapper.Map<Position>(positionInDto);
 
         position.Id = await _repository.CreatePosition(position);
-        return position;        
+        
+        return _mapper.Map<PositionOutDto>(position);        
     }
 
-    public async Task UpdatePosition(int id, PositionDto positionDto)
+    public async Task UpdatePosition(int id, PositionInDto positionInDto)
     {
         if (id <= 0) throw new ArgumentException("El ID debe ser mayor que cero.");
 
@@ -45,14 +47,9 @@ public class PositionService : IPositionService
 
         if (existing is null) throw new KeyNotFoundException($"No existe una posición con ID: {id}.");
 
-        var position = new Position
-        {
-            Id = id,
-            Name = positionDto.Name.Trim(),
-            Abbreviation = positionDto.Abbreviation.Trim().ToUpper()
-        };
+        _mapper.Map(positionInDto, existing);
 
-        await _repository.UpdatePosition(id, position);
+        await _repository.UpdatePosition(id, existing);
     }
 
     public async Task DeletePosition(int id)
