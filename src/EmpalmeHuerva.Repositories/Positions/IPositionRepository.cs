@@ -1,6 +1,6 @@
 using EmpalmeHuerva.Domain.Entities;
 
-namespace EmpalmeHuerva.Repositories.PositionRepository;
+namespace EmpalmeHuerva.Repositories.Positions;
 
 public interface IPositionRepository
 {
