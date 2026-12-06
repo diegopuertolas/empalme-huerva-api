@@ -24,7 +24,7 @@ public class FanRepositoty : IFanRepository
                 Id, 
                 FullName,
                 Email,
-                MemberName,
+                MemberNumber,
                 MembershipFee,
                 JoinDate
             FROM Fans";
@@ -57,7 +57,7 @@ public class FanRepositoty : IFanRepository
                 Id, 
                 FullName,
                 Email,
-                MemberName,
+                MemberNumber,
                 MembershipFee,
                 JoinDate
             FROM Fans
