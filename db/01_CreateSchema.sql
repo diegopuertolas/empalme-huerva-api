@@ -72,7 +72,7 @@ CREATE TABLE dbo.PlayerMatchStats (
     Assists INT NOT NULL DEFAULT 0,
     YellowCards INT NOT NULL DEFAULT 0,
     WasStarter BIT NOT NULL DEFAULT 0,
-    Rating DECIMAL(4, 2) NULL,
+    Rating DECIMAL(4, 2) NOT NULL,
     PlayerId INT NOT NULL,
     MatchId INT NOT NULL,
 
