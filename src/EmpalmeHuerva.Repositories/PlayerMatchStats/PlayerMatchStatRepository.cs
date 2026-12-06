@@ -30,13 +30,11 @@ public class PlayerMatchStatRepository : IPlayerMatchStatRepository
                 pms.Rating,
                 pms.PlayerId,
                 pms.MatchId,
-                p.Id,
-                p.FirstName,
-                p.LastName,
-                p.JerseyNumber,
-                m.Id,
-                m.Opponent,
-                m.MatchDate
+                p.FirstName AS PlayerFirstName,
+                p.LastName AS PlayerLastName,
+                p.JerseyNumber AS PlayerJerseyNumber,
+                m.Opponent AS MatchOpponent,
+                m.MatchDate AS MatchDate
             FROM PlayerMatchStats pms
             INNER JOIN Players p ON pms.PlayerId = p.Id
             INNER JOIN Matches m ON pms.MatchId = m.Id";
@@ -46,31 +44,7 @@ public class PlayerMatchStatRepository : IPlayerMatchStatRepository
 
         while (await reader.ReadAsync())
         {
-            stats.Add(new PlayerMatchStat
-            {
-                Id = reader.GetInt32(0),
-                MinutesPlayed = reader.GetInt32(1),
-                Goals = reader.GetInt32(2),
-                Assists = reader.GetInt32(3),
-                YellowCards = reader.GetInt32(4),
-                WasStarter = reader.GetBoolean(5),
-                Rating = reader.GetDecimal(6),
-                PlayerId = reader.GetInt32(7),
-                MatchId = reader.GetInt32(8),
-                Player = new Player
-                {
-                    Id = reader.GetInt32(9),
-                    FirstName = reader.GetString(10),
-                    LastName = reader.GetString(11),
-                    JerseyNumber = reader.GetInt32(12)
-                },
-                Match = new Match
-                {
-                    Id = reader.GetInt32(13),
-                    Opponent = reader.GetString(14),
-                    MatchDate = reader.GetDateTimeOffset(15)
-                }
-            });
+            stats.Add(MapPlayerMatchStat(reader));
         }
 
         return stats;
@@ -91,13 +65,11 @@ public class PlayerMatchStatRepository : IPlayerMatchStatRepository
                 pms.Rating,
                 pms.PlayerId,
                 pms.MatchId,
-                p.Id,
-                p.FirstName,
-                p.LastName,
-                p.JerseyNumber,
-                m.Id,
-                m.Opponent,
-                m.MatchDate
+                p.FirstName AS PlayerFirstName,
+                p.LastName AS PlayerLastName,
+                p.JerseyNumber AS PlayerJerseyNumber,
+                m.Opponent AS MatchOpponent,
+                m.MatchDate AS MatchDate
             FROM PlayerMatchStats pms
             INNER JOIN Players p ON pms.PlayerId = p.Id
             INNER JOIN Matches m ON pms.MatchId = m.Id
@@ -110,31 +82,7 @@ public class PlayerMatchStatRepository : IPlayerMatchStatRepository
 
         if (await reader.ReadAsync())
         {
-            return new PlayerMatchStat
-            {
-                Id = reader.GetInt32(0),
-                MinutesPlayed = reader.GetInt32(1),
-                Goals = reader.GetInt32(2),
-                Assists = reader.GetInt32(3),
-                YellowCards = reader.GetInt32(4),
-                WasStarter = reader.GetBoolean(5),
-                Rating = reader.GetDecimal(6),
-                PlayerId = reader.GetInt32(7),
-                MatchId = reader.GetInt32(8),
-                Player = new Player
-                {
-                    Id = reader.GetInt32(9),
-                    FirstName = reader.GetString(10),
-                    LastName = reader.GetString(11),
-                    JerseyNumber = reader.GetInt32(12)
-                },
-                Match = new Match
-                {
-                    Id = reader.GetInt32(13),
-                    Opponent = reader.GetString(14),
-                    MatchDate = reader.GetDateTimeOffset(15)
-                }
-            };
+            return MapPlayerMatchStat(reader);
         }
 
         return null;
@@ -210,5 +158,37 @@ public class PlayerMatchStatRepository : IPlayerMatchStatRepository
         command.Parameters.AddWithValue("@Id", id);
 
         await command.ExecuteNonQueryAsync();
+    }
+
+    private static PlayerMatchStat MapPlayerMatchStat(SqlDataReader reader)
+    {
+        var playerId = reader.GetInt32(reader.GetOrdinal("PlayerId"));
+        var matchId = reader.GetInt32(reader.GetOrdinal("MatchId"));
+
+        return new PlayerMatchStat
+        {
+            Id = reader.GetInt32(reader.GetOrdinal("Id")),
+            MinutesPlayed = reader.GetInt32(reader.GetOrdinal("MinutesPlayed")),
+            Goals = reader.GetInt32(reader.GetOrdinal("Goals")),
+            Assists = reader.GetInt32(reader.GetOrdinal("Assists")),
+            YellowCards = reader.GetInt32(reader.GetOrdinal("YellowCards")),
+            WasStarter = reader.GetBoolean(reader.GetOrdinal("WasStarter")),
+            Rating = reader.GetDecimal(reader.GetOrdinal("Rating")),
+            PlayerId = playerId,
+            MatchId = matchId,
+            Player = new Player
+            {
+                Id = playerId,
+                FirstName = reader.GetString(reader.GetOrdinal("PlayerFirstName")),
+                LastName = reader.GetString(reader.GetOrdinal("PlayerLastName")),
+                JerseyNumber = reader.GetInt32(reader.GetOrdinal("PlayerJerseyNumber"))
+            },
+            Match = new Match
+            {
+                Id = matchId,
+                Opponent = reader.GetString(reader.GetOrdinal("MatchOpponent")),
+                MatchDate = reader.GetDateTimeOffset(reader.GetOrdinal("MatchDate"))
+            }
+        };
     }
 }

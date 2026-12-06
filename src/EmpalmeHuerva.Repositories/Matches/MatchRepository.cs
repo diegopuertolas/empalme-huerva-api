@@ -30,11 +30,10 @@ public class MatchRepository : IMatchRepository
                 m.IsHomeGame,
                 m.IsPlayed,
                 m.CoachId,
-                s.Id,
-                s.FullName,
-                s.Role,
-                s.IsHeadCoach,
-                s.IsActive
+                s.FullName AS CoachFullName,
+                s.Role AS CoachRole,
+                s.IsHeadCoach AS CoachIsHeadCoach,
+                s.IsActive AS CoachIsActive
             FROM Matches m
             LEFT JOIN StaffMembers s ON m.CoachId = s.Id";
 
@@ -43,26 +42,7 @@ public class MatchRepository : IMatchRepository
 
         while (await reader.ReadAsync())
         {
-            matches.Add(new Match
-            {
-                Id = reader.GetInt32(0),
-                Opponent = reader.GetString(1),
-                Competition = reader.GetString(2),
-                MatchDate = reader.GetDateTimeOffset(3),
-                GoalsFor = reader.GetInt32(4),
-                GoalsAgainst = reader.GetInt32(5),
-                IsHomeGame = reader.GetBoolean(6),
-                IsPlayed = reader.GetBoolean(7),
-                CoachId = reader.IsDBNull(8) ? null : reader.GetInt32(8),
-                Coach = reader.IsDBNull(9) ? null : new StaffMember
-                {
-                    Id = reader.GetInt32(9),
-                    FullName = reader.GetString(10),
-                    Role = reader.GetString(11),
-                    IsHeadCoach = reader.GetBoolean(12),
-                    IsActive = reader.GetBoolean(13)
-                }
-            });
+            matches.Add(MapMatch(reader));
         }
 
         return matches;
@@ -83,11 +63,10 @@ public class MatchRepository : IMatchRepository
                 m.IsHomeGame,
                 m.IsPlayed,
                 m.CoachId,
-                s.Id,
-                s.FullName,
-                s.Role,
-                s.IsHeadCoach,
-                s.IsActive
+                s.FullName AS CoachFullName,
+                s.Role AS CoachRole,
+                s.IsHeadCoach AS CoachIsHeadCoach,
+                s.IsActive AS CoachIsActive
             FROM Matches m
             LEFT JOIN StaffMembers s ON m.CoachId = s.Id
             WHERE m.Id = @Id";
@@ -99,26 +78,7 @@ public class MatchRepository : IMatchRepository
 
         if (await reader.ReadAsync())
         {
-            return new Match
-            {
-                Id = reader.GetInt32(0),
-                Opponent = reader.GetString(1),
-                Competition = reader.GetString(2),
-                MatchDate = reader.GetDateTimeOffset(3),
-                GoalsFor = reader.GetInt32(4),
-                GoalsAgainst = reader.GetInt32(5),
-                IsHomeGame = reader.GetBoolean(6),
-                IsPlayed = reader.GetBoolean(7),
-                CoachId = reader.IsDBNull(8) ? null : reader.GetInt32(8),
-                Coach = reader.IsDBNull(9) ? null : new StaffMember
-                {
-                    Id = reader.GetInt32(9),
-                    FullName = reader.GetString(10),
-                    Role = reader.GetString(11),
-                    IsHeadCoach = reader.GetBoolean(12),
-                    IsActive = reader.GetBoolean(13)
-                }
-            };
+            return MapMatch(reader);
         }
 
         return null;
@@ -194,5 +154,32 @@ public class MatchRepository : IMatchRepository
         command.Parameters.AddWithValue("@Id", id);
 
         await command.ExecuteNonQueryAsync();
+    }
+
+    private static Match MapMatch(SqlDataReader reader)
+    {
+        var coachIdOrdinal = reader.GetOrdinal("CoachId");
+        var coachId = reader.IsDBNull(coachIdOrdinal) ? (int?)null : reader.GetInt32(coachIdOrdinal);
+
+        return new Match
+        {
+            Id = reader.GetInt32(reader.GetOrdinal("Id")),
+            Opponent = reader.GetString(reader.GetOrdinal("Opponent")),
+            Competition = reader.GetString(reader.GetOrdinal("Competition")),
+            MatchDate = reader.GetDateTimeOffset(reader.GetOrdinal("MatchDate")),
+            GoalsFor = reader.GetInt32(reader.GetOrdinal("GoalsFor")),
+            GoalsAgainst = reader.GetInt32(reader.GetOrdinal("GoalsAgainst")),
+            IsHomeGame = reader.GetBoolean(reader.GetOrdinal("IsHomeGame")),
+            IsPlayed = reader.GetBoolean(reader.GetOrdinal("IsPlayed")),
+            CoachId = coachId,
+            Coach = coachId is null ? null : new StaffMember
+            {
+                Id = coachId.Value,
+                FullName = reader.GetString(reader.GetOrdinal("CoachFullName")),
+                Role = reader.GetString(reader.GetOrdinal("CoachRole")),
+                IsHeadCoach = reader.GetBoolean(reader.GetOrdinal("CoachIsHeadCoach")),
+                IsActive = reader.GetBoolean(reader.GetOrdinal("CoachIsActive"))
+            }
+        };
     }
 }

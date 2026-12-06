@@ -21,7 +21,7 @@ public class FanRepository : IFanRepository
 
         string query = @"
             SELECT
-                Id, 
+                Id,
                 FullName,
                 Email,
                 MemberNumber,
@@ -34,15 +34,7 @@ public class FanRepository : IFanRepository
 
         while (await reader.ReadAsync())
         {
-            fans.Add(new Fan
-            {
-                Id = reader.GetInt32(0),
-                FullName = reader.GetString(1),
-                Email = reader.GetString(2),
-                MemberNumber = reader.GetInt32(3),
-                MembershipFee = reader.GetDecimal(4),
-                JoinDate = reader.GetDateTimeOffset(5)
-            });
+            fans.Add(MapFan(reader));
         }
 
         return fans;
@@ -54,7 +46,7 @@ public class FanRepository : IFanRepository
 
         string query = @"
             SELECT
-                Id, 
+                Id,
                 FullName,
                 Email,
                 MemberNumber,
@@ -70,15 +62,7 @@ public class FanRepository : IFanRepository
 
         if (await reader.ReadAsync())
         {
-            return new Fan
-            {
-                Id = reader.GetInt32(0),
-                FullName = reader.GetString(1),
-                Email = reader.GetString(2),
-                MemberNumber = reader.GetInt32(3),
-                MembershipFee = reader.GetDecimal(4),
-                JoinDate = reader.GetDateTimeOffset(5)
-            };
+            return MapFan(reader);
         }
 
         return null;
@@ -91,7 +75,7 @@ public class FanRepository : IFanRepository
         string query = @"
             INSERT INTO
                 Fans (FullName, Email, MembershipFee)
-            OUTPUT 
+            OUTPUT
                 INSERTED.Id
             VALUES
                 (@FullName, @Email, @MembershipFee)";
@@ -133,11 +117,24 @@ public class FanRepository : IFanRepository
     {
         await using var connection = await _connectionFactory.CreateOpenConnection();
 
-        var query = "DELETE FROM Fans WHERE Id = @Id";
+        string query = "DELETE FROM Fans WHERE Id = @Id";
 
         await using var command = new SqlCommand(query, connection);
         command.Parameters.AddWithValue("@Id", id);
 
         await command.ExecuteNonQueryAsync();
+    }
+
+    private static Fan MapFan(SqlDataReader reader)
+    {
+        return new Fan
+        {
+            Id = reader.GetInt32(reader.GetOrdinal("Id")),
+            FullName = reader.GetString(reader.GetOrdinal("FullName")),
+            Email = reader.GetString(reader.GetOrdinal("Email")),
+            MemberNumber = reader.GetInt32(reader.GetOrdinal("MemberNumber")),
+            MembershipFee = reader.GetDecimal(reader.GetOrdinal("MembershipFee")),
+            JoinDate = reader.GetDateTimeOffset(reader.GetOrdinal("JoinDate"))
+        };
     }
 }
