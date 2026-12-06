@@ -14,7 +14,7 @@ public class FanInDto
     public string Email { get; set; } = string.Empty;
 
     [Range(1, int.MaxValue, ErrorMessage = "El número de socio debe ser mayor que cero.")]
-    public int MemberName { get; set; }
+    public int MemberNumber { get; set; }
 
     [Range(0, 999.99, ErrorMessage = "La cuota de socio debe estar entre 0 y 999.99.")]
     public decimal MembershipFee { get; set; } = 20.00m;
