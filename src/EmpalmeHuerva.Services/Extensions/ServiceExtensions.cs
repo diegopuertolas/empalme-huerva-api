@@ -1,5 +1,6 @@
 using System.Reflection;
 using EmpalmeHuerva.Services.Positions;
+using EmpalmeHuerva.Services.StaffMembers;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
@@ -9,6 +10,7 @@ public static class ServiceExtensions
     {
         services.AddAutoMapper(Assembly.GetExecutingAssembly());
         services.AddScoped<IPositionService, PositionService>();
+        services.AddScoped<IStaffMemberService, StaffMemberService>();
 
         return services;
     }
