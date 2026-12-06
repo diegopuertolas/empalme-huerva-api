@@ -31,7 +31,7 @@ GO
 INSERT INTO dbo.Matches (Opponent, Competition, MatchDate, GoalsFor, GoalsAgainst, IsHomeGame, IsPlayed, CoachId) VALUES
 (N'Atlético Ebro F7', N'Liga MLA Aragón - 3ªB G3', '2026-10-18 17:00:00 +01:00', 3, 1, 1, 1, 1),
 (N'Real Zaragoza Peñas', N'Liga MLA Aragón - 3ªB G3', '2026-10-25 18:30:00 +01:00', 2, 2, 0, 1, 1),
-(N'CD Monzalbarba', N'Liga MLA Aragón - 3ªB G3', '2026-11-29 17:00:00 +01:00', NULL, NULL, 1, 0, 2);
+(N'CD Monzalbarba', N'Liga MLA Aragón - 3ªB G3', '2026-11-29 17:00:00 +01:00', 0, 0, 1, 0, 2);
 GO
 
 INSERT INTO dbo.PlayerMatchStats (MinutesPlayed, Goals, Assists, YellowCards, WasStarter, Rating, PlayerId, MatchId) VALUES
