@@ -50,11 +50,11 @@ public class FanController : ControllerBase
         }
         catch (InvalidOperationException ex)
         {
-            return NotFound(new { message = ex.Message });
+            return StatusCode(500, new { message = ex.Message });
         }
         catch (SqlException ex) when (ex.Number is 2627 or 2601)
         {
-            return Conflict(new { message = "Ya existe un socio con ese email o número de socio."});
+            return Conflict(new { message = "Ya existe un socio con ese email." });
         } 
     }
 
@@ -77,7 +77,7 @@ public class FanController : ControllerBase
         }
         catch (SqlException ex) when (ex.Number is 2627 or 2601)
         {
-            return Conflict(new { message = "Ya existe un socio con ese email o número de socio." });
+            return Conflict(new { message = "Ya existe un socio con ese email." });
         }
     }
 
