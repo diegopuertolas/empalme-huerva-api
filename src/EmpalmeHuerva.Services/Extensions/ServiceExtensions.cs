@@ -1,6 +1,7 @@
 using System.Reflection;
 using EmpalmeHuerva.Services.Fans;
 using EmpalmeHuerva.Services.Matches;
+using EmpalmeHuerva.Services.PlayerMatchStats;
 using EmpalmeHuerva.Services.Players;
 using EmpalmeHuerva.Services.Positions;
 using EmpalmeHuerva.Services.StaffMembers;
@@ -17,6 +18,7 @@ public static class ServiceExtensions
         services.AddScoped<IFanService, FanService>();
         services.AddScoped<IPlayerService, PlayerService>();
         services.AddScoped<IMatchService, MatchService>();
+        services.AddScoped<IPlayerMatchStatService, PlayerMatchStatService>();
 
         return services;
     }
