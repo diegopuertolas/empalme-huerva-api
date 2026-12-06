@@ -7,7 +7,7 @@ public class PlayerMatchStat : BaseEntity
     public int Assists { get; set; }
     public int YellowCards { get; set; }
     public bool WasStarter { get; set; }
-    public decimal? Rating { get; set; }
+    public decimal Rating { get; set; }
     public int PlayerId { get; set; }
     public int MatchId { get; set; }
 

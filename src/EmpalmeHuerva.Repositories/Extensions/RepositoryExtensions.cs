@@ -1,6 +1,7 @@
 using EmpalmeHuerva.Repositories.Data;
 using EmpalmeHuerva.Repositories.Fans;
 using EmpalmeHuerva.Repositories.Matches;
+using EmpalmeHuerva.Repositories.PlayerMatchStats;
 using EmpalmeHuerva.Repositories.Players;
 using EmpalmeHuerva.Repositories.Positions;
 using EmpalmeHuerva.Repositories.StaffMembers;
@@ -17,6 +18,7 @@ public static class RepositoryExtensions
         services.AddScoped<IFanRepository, FanRepository>();
         services.AddScoped<IPlayerRepository, PlayerRepository>();
         services.AddScoped<IMatchRepository, MatchRepository>();
+        services.AddScoped<IPlayerMatchStatRepository, PlayerMatchStatRepository>();
 
         return services;
     }
