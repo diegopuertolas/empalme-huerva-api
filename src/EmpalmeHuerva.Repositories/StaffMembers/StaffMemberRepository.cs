@@ -52,7 +52,7 @@ public class StaffMemberRepository : IStaffMemberRepository
 
         string query = @"
             SELECT
-                Id
+                Id,
                 FullName,
                 Role,
                 IsHeadCoach,
