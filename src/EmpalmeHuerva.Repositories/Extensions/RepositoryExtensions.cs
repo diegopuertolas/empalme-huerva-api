@@ -1,4 +1,5 @@
 using EmpalmeHuerva.Repositories.Data;
+using EmpalmeHuerva.Repositories.Fans;
 using EmpalmeHuerva.Repositories.Positions;
 using EmpalmeHuerva.Repositories.StaffMembers;
 
@@ -11,6 +12,7 @@ public static class RepositoryExtensions
         services.AddSingleton<IDbConnectionFactory, DbConnectionFactory>();
         services.AddScoped<IPositionRepository, PositionRepository>();
         services.AddScoped<IStaffMemberRepository, StaffMemberRepository>();
+        services.AddScoped<IFanRepository, FanRepositoty>();
 
         return services;
     }
