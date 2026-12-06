@@ -2,7 +2,7 @@ using EmpalmeHuerva.Domain.Entities;
 
 namespace EmpalmeHuerva.Repositories.Fans;
 
-public interface IFansRepository
+public interface IFanRepository
 {
     Task<IEnumerable<Fan>> GetAllFans();
     Task<Fan?> GetFanById(int id);
