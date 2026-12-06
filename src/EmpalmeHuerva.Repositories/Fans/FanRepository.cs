@@ -90,17 +90,16 @@ public class FanRepository : IFanRepository
 
         string query = @"
             INSERT INTO
-                Fans (FullName, Email, MemberNumber, MembershipFee)
+                Fans (FullName, Email, MembershipFee)
             OUTPUT 
                 INSERTED.Id
             VALUES
-                (@FullName, @Email, @MemberNumber, @MembershipFee)";
+                (@FullName, @Email, @MembershipFee)";
 
         await using var command = new SqlCommand(query, connection);
         command.Parameters.AddWithValue("@FullName", fan.FullName);
         command.Parameters.AddWithValue("@Email", fan.Email);
-        command.Parameters.AddWithValue("@MemberNumber", fan.MemberNumber);
-        command.Parameters.AddWithValue("@MembershipFee", fan.MembershipFee);   
+        command.Parameters.AddWithValue("@MembershipFee", fan.MembershipFee);
 
         var result = await command.ExecuteScalarAsync();
 
@@ -117,7 +116,6 @@ public class FanRepository : IFanRepository
             SET
                 FullName = @FullName,
                 Email = @Email,
-                MemberNumber = @MemberNumber,
                 MembershipFee = @MembershipFee
             WHERE
                 Id = @Id";
@@ -126,7 +124,6 @@ public class FanRepository : IFanRepository
         command.Parameters.AddWithValue("@Id", id);
         command.Parameters.AddWithValue("@FullName", fan.FullName);
         command.Parameters.AddWithValue("@Email", fan.Email);
-        command.Parameters.AddWithValue("@MemberNumber", fan.MemberNumber);
         command.Parameters.AddWithValue("@MembershipFee", fan.MembershipFee);
 
         await command.ExecuteNonQueryAsync();
