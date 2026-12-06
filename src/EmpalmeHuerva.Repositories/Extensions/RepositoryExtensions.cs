@@ -12,7 +12,7 @@ public static class RepositoryExtensions
         services.AddSingleton<IDbConnectionFactory, DbConnectionFactory>();
         services.AddScoped<IPositionRepository, PositionRepository>();
         services.AddScoped<IStaffMemberRepository, StaffMemberRepository>();
-        services.AddScoped<IFanRepository, FanRepositoty>();
+        services.AddScoped<IFanRepository, FanRepository>();
 
         return services;
     }

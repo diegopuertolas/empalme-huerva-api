@@ -4,11 +4,11 @@ using Microsoft.Data.SqlClient;
 
 namespace EmpalmeHuerva.Repositories.Fans;
 
-public class FanRepositoty : IFanRepository
+public class FanRepository : IFanRepository
 {
     private readonly IDbConnectionFactory _connectionFactory;
 
-    public FanRepositoty(IDbConnectionFactory connectionFactory)
+    public FanRepository(IDbConnectionFactory connectionFactory)
     {
         _connectionFactory = connectionFactory;
     }

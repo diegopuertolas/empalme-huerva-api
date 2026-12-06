@@ -77,7 +77,7 @@ public class FanController : ControllerBase
         }
     }
 
-    [HttpDelete("id")]
+    [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteFan([FromRoute] int id)
     {
         try
