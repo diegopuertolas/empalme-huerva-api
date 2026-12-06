@@ -44,8 +44,8 @@ INSERT INTO dbo.PlayerMatchStats (MinutesPlayed, Goals, Assists, YellowCards, Wa
 (45, 1, 0, 0, 1, 7.60, 5, 2);
 GO
 
-INSERT INTO dbo.Fans (FullName, Email, MemberNumber, MembershipFee, JoinDate) VALUES
-(N'Laura Sánchez', N'laura.sanchez@example.com', 101, 20.00, '2026-09-01 10:00:00 +01:00'),
-(N'Pablo Navarro', N'pablo.navarro@example.com', 102, 25.50, '2026-09-05 12:30:00 +01:00'),
-(N'Elena Torres', N'elena.torres@example.com', 103, 15.00, '2026-09-12 17:00:00 +01:00');
+INSERT INTO dbo.Fans (FullName, Email, MembershipFee, JoinDate) VALUES
+(N'Laura Sánchez', N'laura.sanchez@example.com', 20.00, '2026-09-01 10:00:00 +01:00'),
+(N'Pablo Navarro', N'pablo.navarro@example.com', 25.50, '2026-09-05 12:30:00 +01:00'),
+(N'Elena Torres', N'elena.torres@example.com', 15.00, '2026-09-12 17:00:00 +01:00');
 GO
