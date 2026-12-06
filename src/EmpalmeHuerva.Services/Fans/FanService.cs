@@ -34,9 +34,11 @@ public class FanService : IFanService
     {
         var fan = _mapper.Map<Fan>(fanInDto);
 
-        fan.Id = await _repository.CreateFan(fan);
+        var newId = await _repository.CreateFan(fan);
+        var created = await _repository.GetFanById(newId)
+            ?? throw new InvalidOperationException("No se pudo recuperar el socio recién creado.");
 
-        return _mapper.Map<FanOutDto>(fan);
+        return _mapper.Map<FanOutDto>(created);
     }
 
     public async Task UpdateFan(int id, FanInDto fanInDto)

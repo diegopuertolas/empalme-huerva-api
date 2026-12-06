@@ -48,6 +48,10 @@ public class FanController : ControllerBase
             
             return CreatedAtAction(nameof(GetFanById), new { id = created.Id }, created);
         }
+        catch (InvalidOperationException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
         catch (SqlException ex) when (ex.Number is 2627 or 2601)
         {
             return Conflict(new { message = "Ya existe un socio con ese email o número de socio."});
