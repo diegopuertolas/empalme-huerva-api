@@ -28,9 +28,8 @@ public class PlayerRepository : IPlayerRepository
                 p.JerseyNumber,
                 p.IsCaptain,
                 p.PositionId,
-                pos.Id,
-                pos.Name,
-                pos.Abbreviation
+                pos.Name AS PositionName,
+                pos.Abbreviation AS PositionAbbreviation
             FROM Players p
             INNER JOIN Positions pos ON p.PositionId = pos.Id";
 
@@ -39,22 +38,7 @@ public class PlayerRepository : IPlayerRepository
 
         while (await reader.ReadAsync())
         {
-            players.Add(new Player
-            {
-                Id = reader.GetInt32(0),
-                FirstName = reader.GetString(1),
-                LastName = reader.GetString(2),
-                Nickname = reader.IsDBNull(3) ? null : reader.GetString(3),
-                JerseyNumber = reader.GetInt32(4),
-                IsCaptain = reader.GetBoolean(5),
-                PositionId = reader.GetInt32(6),
-                Position = new Position
-                {
-                    Id = reader.GetInt32(7),
-                    Name = reader.GetString(8),
-                    Abbreviation = reader.GetString(9)
-                }
-            });
+            players.Add(MapPlayer(reader));
         }
 
         return players;
@@ -73,9 +57,8 @@ public class PlayerRepository : IPlayerRepository
                 p.JerseyNumber,
                 p.IsCaptain,
                 p.PositionId,
-                pos.Id,
-                pos.Name,
-                pos.Abbreviation
+                pos.Name AS PositionName,
+                pos.Abbreviation AS PositionAbbreviation
             FROM Players p
             INNER JOIN Positions pos ON p.PositionId = pos.Id
             WHERE p.Id = @Id";
@@ -87,22 +70,7 @@ public class PlayerRepository : IPlayerRepository
 
         if (await reader.ReadAsync())
         {
-            return new Player
-            {
-                Id = reader.GetInt32(0),
-                FirstName = reader.GetString(1),
-                LastName = reader.GetString(2),
-                Nickname = reader.IsDBNull(3) ? null : reader.GetString(3),
-                JerseyNumber = reader.GetInt32(4),
-                IsCaptain = reader.GetBoolean(5),
-                PositionId = reader.GetInt32(6),
-                Position = new Position
-                {
-                    Id = reader.GetInt32(7),
-                    Name = reader.GetString(8),
-                    Abbreviation = reader.GetString(9)
-                }
-            };
+            return MapPlayer(reader);
         }
 
         return null;
@@ -172,5 +140,28 @@ public class PlayerRepository : IPlayerRepository
         command.Parameters.AddWithValue("@Id", id);
 
         await command.ExecuteNonQueryAsync();
-    }    
+    }
+
+    private static Player MapPlayer(SqlDataReader reader)
+    {
+        var nicknameOrdinal = reader.GetOrdinal("Nickname");
+        var positionId = reader.GetInt32(reader.GetOrdinal("PositionId"));
+
+        return new Player
+        {
+            Id = reader.GetInt32(reader.GetOrdinal("Id")),
+            FirstName = reader.GetString(reader.GetOrdinal("FirstName")),
+            LastName = reader.GetString(reader.GetOrdinal("LastName")),
+            Nickname = reader.IsDBNull(nicknameOrdinal) ? null : reader.GetString(nicknameOrdinal),
+            JerseyNumber = reader.GetInt32(reader.GetOrdinal("JerseyNumber")),
+            IsCaptain = reader.GetBoolean(reader.GetOrdinal("IsCaptain")),
+            PositionId = positionId,
+            Position = new Position
+            {
+                Id = positionId,
+                Name = reader.GetString(reader.GetOrdinal("PositionName")),
+                Abbreviation = reader.GetString(reader.GetOrdinal("PositionAbbreviation"))
+            }
+        };
+    }
 }

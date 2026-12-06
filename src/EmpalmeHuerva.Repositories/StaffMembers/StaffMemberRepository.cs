@@ -33,14 +33,7 @@ public class StaffMemberRepository : IStaffMemberRepository
 
         while (await reader.ReadAsync())
         {
-            staffMembers.Add(new StaffMember
-            {
-                Id = reader.GetInt32(0),
-                FullName = reader.GetString(1),
-                Role = reader.GetString(2),
-                IsHeadCoach = reader.GetBoolean(3),
-                IsActive = reader.GetBoolean(4)
-            });
+            staffMembers.Add(MapStaffMember(reader));
         }
 
         return staffMembers;
@@ -59,7 +52,7 @@ public class StaffMemberRepository : IStaffMemberRepository
                 IsActive
             FROM StaffMembers
             WHERE Id = @Id";
-        
+
         await using var command = new SqlCommand(query, connection);
         command.Parameters.AddWithValue("@Id", id);
 
@@ -67,14 +60,7 @@ public class StaffMemberRepository : IStaffMemberRepository
 
         if (await reader.ReadAsync())
         {
-            return new StaffMember
-            {
-                Id = reader.GetInt32(0),
-                FullName = reader.GetString(1),
-                Role = reader.GetString(2),
-                IsHeadCoach = reader.GetBoolean(3),
-                IsActive = reader.GetBoolean(4)
-            };
+            return MapStaffMember(reader);
         }
 
         return null;
@@ -85,13 +71,12 @@ public class StaffMemberRepository : IStaffMemberRepository
         await using var connection = await _connectionFactory.CreateOpenConnection();
 
         string query = @"
-            INSERT INTO 
+            INSERT INTO
                 StaffMembers (FullName, Role, IsHeadCoach, IsActive)
             OUTPUT
                 INSERTED.Id
             VALUES
-                (@FullName, @Role, @IsHeadCoach, @IsActive)
-        ";
+                (@FullName, @Role, @IsHeadCoach, @IsActive)";
 
         await using var command = new SqlCommand(query, connection);
         command.Parameters.AddWithValue("@FullName", staffMember.FullName);
@@ -109,7 +94,7 @@ public class StaffMemberRepository : IStaffMemberRepository
         await using var connection = await _connectionFactory.CreateOpenConnection();
 
         string query = @"
-            UPDATE 
+            UPDATE
                 StaffMembers
             SET
                 FullName = @FullName,
@@ -117,8 +102,7 @@ public class StaffMemberRepository : IStaffMemberRepository
                 IsHeadCoach = @IsHeadCoach,
                 IsActive = @IsActive
             WHERE
-                Id = @Id
-            ";
+                Id = @Id";
 
         await using var command = new SqlCommand(query, connection);
         command.Parameters.AddWithValue("@Id", id);
@@ -140,5 +124,17 @@ public class StaffMemberRepository : IStaffMemberRepository
         command.Parameters.AddWithValue("@Id", id);
 
         await command.ExecuteNonQueryAsync();
+    }
+
+    private static StaffMember MapStaffMember(SqlDataReader reader)
+    {
+        return new StaffMember
+        {
+            Id = reader.GetInt32(reader.GetOrdinal("Id")),
+            FullName = reader.GetString(reader.GetOrdinal("FullName")),
+            Role = reader.GetString(reader.GetOrdinal("Role")),
+            IsHeadCoach = reader.GetBoolean(reader.GetOrdinal("IsHeadCoach")),
+            IsActive = reader.GetBoolean(reader.GetOrdinal("IsActive"))
+        };
     }
 }
