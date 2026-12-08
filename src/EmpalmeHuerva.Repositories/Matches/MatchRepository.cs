@@ -48,6 +48,44 @@ public class MatchRepository : IMatchRepository
         return matches;
     }
 
+    public async Task<IEnumerable<Match>> GetMatchesByCoachId(int coachId)
+    {
+        var matches = new List<Match>();
+
+        await using var connection = await _connectionFactory.CreateOpenConnection();
+
+        string query = @"
+            SELECT
+                m.Id,
+                m.Opponent,
+                m.Competition,
+                m.MatchDate,
+                m.GoalsFor,
+                m.GoalsAgainst,
+                m.IsHomeGame,
+                m.IsPlayed,
+                m.CoachId,
+                s.FullName AS CoachFullName,
+                s.Role AS CoachRole,
+                s.IsHeadCoach AS CoachIsHeadCoach,
+                s.IsActive AS CoachIsActive
+            FROM Matches m
+            LEFT JOIN StaffMembers s ON m.CoachId = s.Id
+            WHERE m.CoachId = @CoachId";
+
+        await using var command = new SqlCommand(query, connection);
+        command.Parameters.AddWithValue("@CoachId", coachId);
+
+        await using var reader = await command.ExecuteReaderAsync();
+
+        while (await reader.ReadAsync())
+        {
+            matches.Add(MapMatch(reader));
+        }
+
+        return matches;
+    }
+
     public async Task<Match?> GetMatchById(int id)
     {
         await using var connection = await _connectionFactory.CreateOpenConnection();
