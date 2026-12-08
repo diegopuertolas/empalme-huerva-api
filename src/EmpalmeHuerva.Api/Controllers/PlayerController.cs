@@ -1,4 +1,6 @@
+using EmpalmeHuerva.Services.DTOs.PlayerMatchStats;
 using EmpalmeHuerva.Services.DTOs.Players;
+using EmpalmeHuerva.Services.PlayerMatchStats;
 using EmpalmeHuerva.Services.Players;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
@@ -10,10 +12,12 @@ namespace EmpalmeHuerva.Api.Controllers;
 public class PlayerController : ControllerBase
 {
     private readonly IPlayerService _service;
+    private readonly IPlayerMatchStatService _statService;
 
-    public PlayerController(IPlayerService service)
+    public PlayerController(IPlayerService service, IPlayerMatchStatService statService)
     {
         _service = service;
+        _statService = statService;
     }
 
     [HttpGet]
@@ -36,6 +40,23 @@ public class PlayerController : ControllerBase
         catch (ArgumentException ex)
         {
             return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    [HttpGet("{id}/stats")]
+    public async Task<ActionResult<IEnumerable<PlayerMatchStatOutDto>>> GetStatsByPlayerId([FromRoute] int id)
+    {
+        try
+        {
+            return Ok(await _statService.GetStatsByPlayerId(id));
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
         }
     }
 
