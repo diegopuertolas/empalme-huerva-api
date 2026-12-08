@@ -28,6 +28,19 @@ services:
     networks:
       - empalme_net
 
+  cli:
+    build: ./src/EmpalmeHuerva.Cli
+    depends_on:
+      - api
+    environment:
+      API_BASE_URL: "http://api:8080/"
+    stdin_open: true
+    tty: true
+    profiles:
+      - cli
+    networks:
+      - empalme_net
+
 volumes:
   sqlserver_data:
 
