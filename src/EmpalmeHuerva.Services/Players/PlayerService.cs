@@ -28,6 +28,17 @@ public class PlayerService : IPlayerService
         return _mapper.Map<IEnumerable<PlayerOutDto>>(players);
     }
 
+    public async Task<IEnumerable<PlayerOutDto>> GetPlayersByPositionId(int positionId)
+    {
+        if (positionId <= 0) throw new ArgumentException("El ID debe ser mayor que cero.");
+
+        var position = await _positionRepository.GetPositionById(positionId);
+        if (position is null) throw new KeyNotFoundException($"No existe una posición con ID: {positionId}.");
+
+        var players = await _playerRepository.GetPlayersByPositionId(positionId);
+        return _mapper.Map<IEnumerable<PlayerOutDto>>(players);
+    }
+
     public async Task<PlayerOutDto?> GetPlayerById(int id)
     {
         if (id <= 0) throw new ArgumentException("El ID debe ser mayor que cero.");
