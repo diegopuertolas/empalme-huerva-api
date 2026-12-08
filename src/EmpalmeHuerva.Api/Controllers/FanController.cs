@@ -16,12 +16,14 @@ public class FanController : ControllerBase
         _service = service;
     }
 
+    /// <summary>Obtiene todos los socios del club.</summary>
     [HttpGet]
     public async Task<ActionResult<IEnumerable<FanOutDto>>> GetAllFans()
     {
         return Ok(await _service.GetAllFans());
     }
 
+    /// <summary>Obtiene un socio por su ID.</summary>
     [HttpGet("{id}")]
     public async Task<ActionResult<FanOutDto?>> GetFanById([FromRoute] int id)
     {
@@ -39,6 +41,7 @@ public class FanController : ControllerBase
         }
     }
 
+    /// <summary>Registra un nuevo socio.</summary>
     [HttpPost]
     public async Task<ActionResult<FanOutDto>> CreateFan([FromBody] FanInDto fanInDto)
     {
@@ -58,6 +61,7 @@ public class FanController : ControllerBase
         } 
     }
 
+    /// <summary>Actualiza los datos de un socio existente.</summary>
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateFan([FromRoute] int id, [FromBody] FanInDto fanInDto)
     {
@@ -81,6 +85,7 @@ public class FanController : ControllerBase
         }
     }
 
+    /// <summary>Elimina un socio por su ID.</summary>
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteFan([FromRoute] int id)
     {

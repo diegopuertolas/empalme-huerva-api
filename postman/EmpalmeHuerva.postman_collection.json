@@ -1,0 +1,449 @@
+{
+  "info": {
+    "name": "Empalme del Huerva API",
+    "description": "Colección para probar la API RESTful de Empalme del Huerva.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:9006",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Positions",
+      "item": [
+        {
+          "name": "Get All Positions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/positions"
+          }
+        },
+        {
+          "name": "Get Position By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/positions/1"
+          }
+        },
+        {
+          "name": "Get Players By Position Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/positions/2/players"
+          }
+        },
+        {
+          "name": "Create Position",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mediapunta\",\n  \"abbreviation\": \"MP\"\n}"
+            },
+            "url": "{{baseUrl}}/api/positions"
+          }
+        },
+        {
+          "name": "Update Position",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mediapunta Ofensivo\",\n  \"abbreviation\": \"MPO\"\n}"
+            },
+            "url": "{{baseUrl}}/api/positions/6"
+          }
+        },
+        {
+          "name": "Delete Position",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/positions/6"
+          }
+        }
+      ]
+    },
+    {
+      "name": "StaffMembers",
+      "item": [
+        {
+          "name": "Get All StaffMembers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/staff-members"
+          }
+        },
+        {
+          "name": "Get StaffMember By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/staff-members/1"
+          }
+        },
+        {
+          "name": "Get Matches By Coach Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/staff-members/1/matches"
+          }
+        },
+        {
+          "name": "Create StaffMember",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Pedro Gómez\",\n  \"role\": \"Preparador Físico\",\n  \"isHeadCoach\": false,\n  \"isActive\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/staff-members"
+          }
+        },
+        {
+          "name": "Update StaffMember",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Pedro Gómez\",\n  \"role\": \"Entrenador de Porteros\",\n  \"isHeadCoach\": false,\n  \"isActive\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/staff-members/4"
+          }
+        },
+        {
+          "name": "Delete StaffMember",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/staff-members/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fans",
+      "item": [
+        {
+          "name": "Get All Fans",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/fans"
+          }
+        },
+        {
+          "name": "Get Fan By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/fans/1"
+          }
+        },
+        {
+          "name": "Create Fan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Carlos Ruiz\",\n  \"email\": \"carlos.ruiz@example.com\",\n  \"membershipFee\": 25.00\n}"
+            },
+            "url": "{{baseUrl}}/api/fans"
+          }
+        },
+        {
+          "name": "Update Fan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Carlos Ruiz\",\n  \"email\": \"carlos.ruiz@example.com\",\n  \"membershipFee\": 30.00\n}"
+            },
+            "url": "{{baseUrl}}/api/fans/4"
+          }
+        },
+        {
+          "name": "Delete Fan",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/fans/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Players",
+      "item": [
+        {
+          "name": "Get All Players",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/players"
+          }
+        },
+        {
+          "name": "Filter & Sort Players",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/players?positionId=2&orderBy=jerseyNumber&desc=true"
+          }
+        },
+        {
+          "name": "Get Player By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/players/1"
+          }
+        },
+        {
+          "name": "Get Stats By Player Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/players/1/stats"
+          }
+        },
+        {
+          "name": "Create Player",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Lucas\",\n  \"lastName\": \"Pérez\",\n  \"nickname\": \"Luqui\",\n  \"jerseyNumber\": 99,\n  \"isCaptain\": false,\n  \"positionId\": 5\n}"
+            },
+            "url": "{{baseUrl}}/api/players"
+          }
+        },
+        {
+          "name": "Update Player",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Lucas\",\n  \"lastName\": \"Pérez\",\n  \"nickname\": null,\n  \"jerseyNumber\": 98,\n  \"isCaptain\": false,\n  \"positionId\": 5\n}"
+            },
+            "url": "{{baseUrl}}/api/players/11"
+          }
+        },
+        {
+          "name": "Delete Player",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/players/11"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matches",
+      "item": [
+        {
+          "name": "Get All Matches",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/matches"
+          }
+        },
+        {
+          "name": "Filter & Sort Matches",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/matches?isPlayed=true&orderBy=goalsFor&desc=true"
+          }
+        },
+        {
+          "name": "Get Match By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/matches/1"
+          }
+        },
+        {
+          "name": "Get Stats By Match Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/matches/1/stats"
+          }
+        },
+        {
+          "name": "Create Match",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"opponent\": \"UD Actur\",\n  \"competition\": \"Liga MLA Aragón - 3ªB G3\",\n  \"matchDate\": \"2026-12-13T17:00:00+01:00\",\n  \"goalsFor\": 0,\n  \"goalsAgainst\": 0,\n  \"isHomeGame\": true,\n  \"isPlayed\": false,\n  \"coachId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/matches"
+          }
+        },
+        {
+          "name": "Update Match",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"opponent\": \"UD Actur\",\n  \"competition\": \"Liga MLA Aragón - 3ªB G3\",\n  \"matchDate\": \"2026-12-13T17:00:00+01:00\",\n  \"goalsFor\": 2,\n  \"goalsAgainst\": 1,\n  \"isHomeGame\": true,\n  \"isPlayed\": true,\n  \"coachId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/matches/4"
+          }
+        },
+        {
+          "name": "Delete Match",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/matches/4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PlayerMatchStats",
+      "item": [
+        {
+          "name": "Get All PlayerMatchStats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/player-match-stats"
+          }
+        },
+        {
+          "name": "Get PlayerMatchStat By Id",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/player-match-stats/1"
+          }
+        },
+        {
+          "name": "Create PlayerMatchStat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"minutesPlayed\": 50,\n  \"goals\": 1,\n  \"assists\": 1,\n  \"yellowCards\": 0,\n  \"wasStarter\": true,\n  \"rating\": 8.5,\n  \"playerId\": 3,\n  \"matchId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/player-match-stats"
+          }
+        },
+        {
+          "name": "Update PlayerMatchStat",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"minutesPlayed\": 50,\n  \"goals\": 2,\n  \"assists\": 1,\n  \"yellowCards\": 0,\n  \"wasStarter\": true,\n  \"rating\": 9.0,\n  \"playerId\": 3,\n  \"matchId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/player-match-stats/8"
+          }
+        },
+        {
+          "name": "Delete PlayerMatchStat",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/player-match-stats/8"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stats",
+      "item": [
+        {
+          "name": "Get Team Summary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/stats/team-summary"
+          }
+        },
+        {
+          "name": "Get Players Ranking",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/stats/players-ranking"
+          }
+        }
+      ]
+    }
+  ]
+}

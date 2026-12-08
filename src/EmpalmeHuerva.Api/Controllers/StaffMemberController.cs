@@ -19,12 +19,14 @@ public class StaffMemberController : ControllerBase
         _matchService = matchService;
     }
 
+    /// <summary>Obtiene todos los miembros del cuerpo técnico.</summary>
     [HttpGet]
     public async Task<ActionResult<IEnumerable<StaffMemberOutDto>>> GetAllStaffMembers()
     {
         return Ok(await _service.GetAllStaffMembers());
     }
 
+    /// <summary>Obtiene un miembro del cuerpo técnico por su ID.</summary>
     [HttpGet("{id}")]
     public async Task<ActionResult<StaffMemberOutDto?>> GetStaffMemberById([FromRoute] int id)
     {
@@ -42,6 +44,7 @@ public class StaffMemberController : ControllerBase
         }
     }
 
+    /// <summary>Obtiene los partidos dirigidos por un entrenador.</summary>
     [HttpGet("{id}/matches")]
     public async Task<ActionResult<IEnumerable<MatchOutDto>>> GetMatchesByCoachId([FromRoute] int id)
     {
@@ -59,6 +62,7 @@ public class StaffMemberController : ControllerBase
         }
     }
 
+    /// <summary>Crea un nuevo miembro del cuerpo técnico.</summary>
     [HttpPost]
     public async Task<ActionResult<StaffMemberOutDto>> CreateStaffMember([FromBody] StaffMemberInDto createStaffMember)
     {
@@ -67,6 +71,7 @@ public class StaffMemberController : ControllerBase
         return CreatedAtAction(nameof(GetStaffMemberById), new { id = created.Id }, created);
     }
 
+    /// <summary>Actualiza un miembro del cuerpo técnico existente.</summary>
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateStaffMember([FromRoute] int id, [FromBody] StaffMemberInDto updatedStaffMember)
     {
@@ -85,6 +90,7 @@ public class StaffMemberController : ControllerBase
         }
     }
 
+    /// <summary>Elimina un miembro del cuerpo técnico por su ID.</summary>
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteStaffMember([FromRoute] int id)
     {

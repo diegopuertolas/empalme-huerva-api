@@ -20,12 +20,14 @@ public class PositionController : ControllerBase
         _playerService = playerService;
     }
 
+    /// <summary>Obtiene todas las posiciones del campo.</summary>
     [HttpGet]
     public async Task<ActionResult<IEnumerable<PositionOutDto>>> GetAllPositions()
     {
         return Ok(await _service.GetAllPositions());
     }
 
+    /// <summary>Obtiene una posición por su ID.</summary>
     [HttpGet("{id}")]
     public async Task<ActionResult<PositionOutDto?>> GetPositionById([FromRoute] int id)
     {
@@ -43,6 +45,7 @@ public class PositionController : ControllerBase
         }    
     }
 
+    /// <summary>Obtiene los jugadores asociados a una posición.</summary>
     [HttpGet("{id}/players")]
     public async Task<ActionResult<IEnumerable<PlayerOutDto>>> GetPlayersByPositionId([FromRoute] int id)
     {
@@ -60,6 +63,7 @@ public class PositionController : ControllerBase
         }
     }
 
+    /// <summary>Crea una nueva posición.</summary>
     [HttpPost]
     public async Task<ActionResult<PositionOutDto>> CreatePosition([FromBody] PositionInDto createPosition)
     {
@@ -75,6 +79,7 @@ public class PositionController : ControllerBase
         }
     }
 
+    /// <summary>Actualiza una posición existente.</summary>
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdatePosition([FromRoute] int id, [FromBody] PositionInDto updatedPosition)
     {
@@ -97,6 +102,7 @@ public class PositionController : ControllerBase
         }
     }
 
+    /// <summary>Elimina una posición por su ID.</summary>
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeletePosition([FromRoute] int id)
     {

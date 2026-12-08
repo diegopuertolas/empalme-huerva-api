@@ -19,6 +19,7 @@ public class MatchController : ControllerBase
         _statService = statService;
     }
 
+    /// <summary>Obtiene los partidos con opción de búsqueda, filtrado y ordenación.</summary>
     [HttpGet]
     public async Task<ActionResult<IEnumerable<MatchOutDto>>> GetAllMatches(
         [FromQuery] string? search = null,
@@ -38,6 +39,7 @@ public class MatchController : ControllerBase
         }
     }
 
+    /// <summary>Obtiene un partido por su ID.</summary>
     [HttpGet("{id}")]
     public async Task<ActionResult<MatchOutDto>> GetMatchById([FromRoute] int id)
     {
@@ -55,6 +57,7 @@ public class MatchController : ControllerBase
         }
     }
 
+    /// <summary>Obtiene las estadísticas de los jugadores en un partido.</summary>
     [HttpGet("{id}/stats")]
     public async Task<ActionResult<IEnumerable<PlayerMatchStatOutDto>>> GetStatsByMatchId([FromRoute] int id)
     {
@@ -72,6 +75,7 @@ public class MatchController : ControllerBase
         }
     }
 
+    /// <summary>Crea un nuevo partido.</summary>
     [HttpPost]
     public async Task<ActionResult<MatchOutDto>> CreateMatch([FromBody] MatchInDto matchInDto)
     {
@@ -94,6 +98,7 @@ public class MatchController : ControllerBase
         }
     }
 
+    /// <summary>Actualiza un partido existente.</summary>
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateMatch([FromRoute] int id, [FromBody] MatchInDto matchInDto)
     {
@@ -112,6 +117,7 @@ public class MatchController : ControllerBase
         }
     }
 
+    /// <summary>Elimina un partido por su ID.</summary>
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteMatch([FromRoute] int id)
     {

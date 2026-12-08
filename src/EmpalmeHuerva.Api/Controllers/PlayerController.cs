@@ -20,6 +20,7 @@ public class PlayerController : ControllerBase
         _statService = statService;
     }
 
+    /// <summary>Obtiene los jugadores con opción de búsqueda, filtrado y ordenación.</summary>
     [HttpGet]
     public async Task<ActionResult<IEnumerable<PlayerOutDto>>> GetAllPlayers(
         [FromQuery] string? search = null,
@@ -38,6 +39,7 @@ public class PlayerController : ControllerBase
         }
     }
 
+    /// <summary>Obtiene un jugador por su ID.</summary>
     [HttpGet("{id}")]
     public async Task<ActionResult<PlayerOutDto?>> GetPlayerById([FromRoute] int id)
     {
@@ -55,6 +57,7 @@ public class PlayerController : ControllerBase
         }
     }
 
+    /// <summary>Obtiene las estadísticas de un jugador en sus partidos.</summary>
     [HttpGet("{id}/stats")]
     public async Task<ActionResult<IEnumerable<PlayerMatchStatOutDto>>> GetStatsByPlayerId([FromRoute] int id)
     {
@@ -72,6 +75,7 @@ public class PlayerController : ControllerBase
         }
     }
 
+    /// <summary>Crea un nuevo jugador.</summary>
     [HttpPost]
     public async Task<ActionResult<PlayerOutDto>> CreatePlayer([FromBody] PlayerInDto playerInDto)
     {
@@ -94,6 +98,7 @@ public class PlayerController : ControllerBase
         }
     }
 
+    /// <summary>Actualiza un jugador existente.</summary>
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdatePlayer([FromRoute] int id, [FromBody] PlayerInDto playerInDto)
     {
@@ -116,6 +121,7 @@ public class PlayerController : ControllerBase
         }
     }
 
+    /// <summary>Elimina un jugador por su ID.</summary>
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeletePlayer([FromRoute] int id)
     {
