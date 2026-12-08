@@ -25,12 +25,23 @@ public class PlayerService : IPlayerService
     public async Task<IEnumerable<PlayerOutDto>> GetAllPlayers(
         string? search = null,
         int? positionId = null,
-        bool? isCaptain = null)
+        bool? isCaptain = null,
+        string? orderBy = null,
+        bool desc = false)
     {
         if (positionId.HasValue && positionId.Value <= 0)
             throw new ArgumentException("El ID de posición debe ser mayor que cero.");
 
         var players = await _playerRepository.GetAllPlayers(search, positionId, isCaptain);
+
+        var order = orderBy?.Trim().ToLower();
+        if (order == "firstname")
+            players = desc ? players.OrderByDescending(p => p.FirstName) : players.OrderBy(p => p.FirstName);
+        else if (order == "lastname")
+            players = desc ? players.OrderByDescending(p => p.LastName) : players.OrderBy(p => p.LastName);
+        else if (order == "jerseynumber")
+            players = desc ? players.OrderByDescending(p => p.JerseyNumber) : players.OrderBy(p => p.JerseyNumber);
+
         return _mapper.Map<IEnumerable<PlayerOutDto>>(players);
     }
 

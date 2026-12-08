@@ -24,11 +24,13 @@ public class MatchController : ControllerBase
         [FromQuery] string? search = null,
         [FromQuery] bool? isPlayed = null,
         [FromQuery] bool? isHomeGame = null,
-        [FromQuery] int? coachId = null)
+        [FromQuery] int? coachId = null,
+        [FromQuery] string? orderBy = null,
+        [FromQuery] bool desc = false)
     {
         try
         {
-            return Ok(await _service.GetAllMatches(search, isPlayed, isHomeGame, coachId));
+            return Ok(await _service.GetAllMatches(search, isPlayed, isHomeGame, coachId, orderBy, desc));
         }
         catch (ArgumentException ex)
         {

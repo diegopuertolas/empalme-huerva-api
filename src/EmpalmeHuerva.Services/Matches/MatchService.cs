@@ -26,12 +26,23 @@ public class MatchService : IMatchService
         string? search = null,
         bool? isPlayed = null,
         bool? isHomeGame = null,
-        int? coachId = null)
+        int? coachId = null,
+        string? orderBy = null,
+        bool desc = false)
     {
         if (coachId.HasValue && coachId.Value <= 0)
             throw new ArgumentException("El ID de entrenador debe ser mayor que cero.");
 
         var matches = await _matchRepository.GetAllMatches(search, isPlayed, isHomeGame, coachId);
+
+        var order = orderBy?.Trim().ToLower();
+        if (order == "matchdate")
+            matches = desc ? matches.OrderByDescending(m => m.MatchDate) : matches.OrderBy(m => m.MatchDate);
+        else if (order == "opponent")
+            matches = desc ? matches.OrderByDescending(m => m.Opponent) : matches.OrderBy(m => m.Opponent);
+        else if (order == "goalsfor")
+            matches = desc ? matches.OrderByDescending(m => m.GoalsFor) : matches.OrderBy(m => m.GoalsFor);
+
         return _mapper.Map<IEnumerable<MatchOutDto>>(matches);
     }
 
