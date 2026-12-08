@@ -16,12 +16,14 @@ public class PlayerMatchStatController : ControllerBase
         _service = service;
     }
 
+    /// <summary>Obtiene todas las estadísticas individuales por partido.</summary>
     [HttpGet]
     public async Task<ActionResult<IEnumerable<PlayerMatchStatOutDto>>> GetAllPlayerMatchStats()
     {
         return Ok(await _service.GetAllPlayerMatchStats());
     }
 
+    /// <summary>Obtiene una estadística jugador-partido por su ID.</summary>
     [HttpGet("{id}")]
     public async Task<ActionResult<PlayerMatchStatOutDto>> GetPlayerMatchStatById([FromRoute] int id)
     {
@@ -39,6 +41,7 @@ public class PlayerMatchStatController : ControllerBase
         }
     }
 
+    /// <summary>Registra las estadísticas de un jugador en un partido.</summary>
     [HttpPost]
     public async Task<ActionResult<PlayerMatchStatOutDto>> CreatePlayerMatchStat([FromBody] PlayerMatchStatInDto statInDto)
     {
@@ -65,6 +68,7 @@ public class PlayerMatchStatController : ControllerBase
         }
     }
 
+    /// <summary>Actualiza las estadísticas de un jugador en un partido.</summary>
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdatePlayerMatchStat([FromRoute] int id, [FromBody] PlayerMatchStatInDto statInDto)
     {
@@ -87,6 +91,7 @@ public class PlayerMatchStatController : ControllerBase
         }
     }
 
+    /// <summary>Elimina una estadística jugador-partido por su ID.</summary>
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeletePlayerMatchStat([FromRoute] int id)
     {

@@ -15,12 +15,14 @@ public class StatsController : ControllerBase
         _service = service;
     }
 
+    /// <summary>Obtiene el resumen general de estadísticas del equipo.</summary>
     [HttpGet("team-summary")]
     public async Task<ActionResult<TeamSummaryOutDto>> GetTeamSummary()
     {
         return Ok(await _service.GetTeamSummary());
     }
 
+    /// <summary>Obtiene el ranking de jugadores ordenado por rendimiento.</summary>
     [HttpGet("players-ranking")]
     public async Task<ActionResult<IEnumerable<PlayerRankingOutDto>>> GetPlayersRanking()
     {
