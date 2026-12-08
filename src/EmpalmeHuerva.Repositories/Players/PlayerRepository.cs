@@ -44,6 +44,40 @@ public class PlayerRepository : IPlayerRepository
         return players;
     }
 
+    public async Task<IEnumerable<Player>> GetPlayersByPositionId(int positionId)
+    {
+        var players = new List<Player>();
+
+        await using var connection = await _connectionFactory.CreateOpenConnection();
+
+        string query = @"
+            SELECT
+                p.Id,
+                p.FirstName,
+                p.LastName,
+                p.Nickname,
+                p.JerseyNumber,
+                p.IsCaptain,
+                p.PositionId,
+                pos.Name AS PositionName,
+                pos.Abbreviation AS PositionAbbreviation
+            FROM Players p
+            INNER JOIN Positions pos ON p.PositionId = pos.Id
+            WHERE p.PositionId = @PositionId";
+
+        await using var command = new SqlCommand(query, connection);
+        command.Parameters.AddWithValue("@PositionId", positionId);
+
+        await using var reader = await command.ExecuteReaderAsync();
+
+        while (await reader.ReadAsync())
+        {
+            players.Add(MapPlayer(reader));
+        }
+
+        return players;
+    }
+
     public async Task<Player?> GetPlayerById(int id)
     {
         await using var connection = await _connectionFactory.CreateOpenConnection();
