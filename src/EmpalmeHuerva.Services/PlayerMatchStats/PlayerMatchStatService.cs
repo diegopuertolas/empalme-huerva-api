@@ -32,6 +32,28 @@ public class PlayerMatchStatService : IPlayerMatchStatService
         return _mapper.Map<IEnumerable<PlayerMatchStatOutDto>>(stats);
     }
 
+    public async Task<IEnumerable<PlayerMatchStatOutDto>> GetStatsByPlayerId(int playerId)
+    {
+        if (playerId <= 0) throw new ArgumentException("El ID debe ser mayor que cero.");
+
+        var player = await _playerRepository.GetPlayerById(playerId);
+        if (player is null) throw new KeyNotFoundException($"No existe un jugador con ID: {playerId}.");
+
+        var stats = await _statRepository.GetStatsByPlayerId(playerId);
+        return _mapper.Map<IEnumerable<PlayerMatchStatOutDto>>(stats);
+    }
+
+    public async Task<IEnumerable<PlayerMatchStatOutDto>> GetStatsByMatchId(int matchId)
+    {
+        if (matchId <= 0) throw new ArgumentException("El ID debe ser mayor que cero.");
+
+        var match = await _matchRepository.GetMatchById(matchId);
+        if (match is null) throw new KeyNotFoundException($"No existe un partido con ID: {matchId}.");
+
+        var stats = await _statRepository.GetStatsByMatchId(matchId);
+        return _mapper.Map<IEnumerable<PlayerMatchStatOutDto>>(stats);
+    }
+
     public async Task<PlayerMatchStatOutDto?> GetPlayerMatchStatById(int id)
     {
         if (id <= 0) throw new ArgumentException("El ID debe ser mayor que cero.");

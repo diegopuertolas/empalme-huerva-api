@@ -1,4 +1,6 @@
+using EmpalmeHuerva.Services.DTOs.Matches;
 using EmpalmeHuerva.Services.DTOs.StaffMembers;
+using EmpalmeHuerva.Services.Matches;
 using EmpalmeHuerva.Services.StaffMembers;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,10 +11,12 @@ namespace EmpalmeHuerva.Api.Controllers;
 public class StaffMemberController : ControllerBase 
 {
     private readonly IStaffMemberService _service;
+    private readonly IMatchService _matchService;
 
-    public StaffMemberController(IStaffMemberService service)
+    public StaffMemberController(IStaffMemberService service, IMatchService matchService)
     {
         _service = service;
+        _matchService = matchService;
     }
 
     [HttpGet]
@@ -35,6 +39,23 @@ public class StaffMemberController : ControllerBase
         catch (ArgumentException ex)
         {
             return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    [HttpGet("{id}/matches")]
+    public async Task<ActionResult<IEnumerable<MatchOutDto>>> GetMatchesByCoachId([FromRoute] int id)
+    {
+        try
+        {
+            return Ok(await _matchService.GetMatchesByCoachId(id));
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
         }
     }
 
