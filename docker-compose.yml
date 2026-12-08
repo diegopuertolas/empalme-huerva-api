@@ -1,0 +1,49 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+      MSSQL_PID: "Developer"
+    ports:
+      - "${MSSQL_PORT}:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - empalme_net
+
+  api:
+    image: diegopuertolas/empalme-huerva-api:1.0
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - sqlserver
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Production"
+    ports:
+      - "${API_PORT}:8080"
+    networks:
+      - empalme_net
+
+  cli:
+    build: ./src/EmpalmeHuerva.Cli
+    depends_on:
+      - api
+    environment:
+      API_BASE_URL: "http://api:8080/"
+    stdin_open: true
+    tty: true
+    profiles:
+      - cli
+    networks:
+      - empalme_net
+
+volumes:
+  sqlserver_data:
+
+networks:
+  empalme_net:
+    driver: bridge
