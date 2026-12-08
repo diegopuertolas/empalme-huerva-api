@@ -5,6 +5,7 @@ using EmpalmeHuerva.Services.PlayerMatchStats;
 using EmpalmeHuerva.Services.Players;
 using EmpalmeHuerva.Services.Positions;
 using EmpalmeHuerva.Services.StaffMembers;
+using EmpalmeHuerva.Services.Stats;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
@@ -19,6 +20,7 @@ public static class ServiceExtensions
         services.AddScoped<IPlayerService, PlayerService>();
         services.AddScoped<IMatchService, MatchService>();
         services.AddScoped<IPlayerMatchStatService, PlayerMatchStatService>();
+        services.AddScoped<IStatsService, StatsService>();
 
         return services;
     }
