@@ -21,9 +21,19 @@ public class PlayerController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<PlayerOutDto>>> GetAllPlayers()
+    public async Task<ActionResult<IEnumerable<PlayerOutDto>>> GetAllPlayers(
+        [FromQuery] string? search = null,
+        [FromQuery] int? positionId = null,
+        [FromQuery] bool? isCaptain = null)
     {
-        return Ok(await _service.GetAllPlayers());
+        try
+        {
+            return Ok(await _service.GetAllPlayers(search, positionId, isCaptain));
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 
     [HttpGet("{id}")]
