@@ -13,7 +13,11 @@ public class MatchRepository : IMatchRepository
         _connectionFactory = connectionFactory;
     }
 
-    public async Task<IEnumerable<Match>> GetAllMatches()
+    public async Task<IEnumerable<Match>> GetAllMatches(
+        string? search = null,
+        bool? isPlayed = null,
+        bool? isHomeGame = null,
+        int? coachId = null)
     {
         var matches = new List<Match>();
 
@@ -35,9 +39,18 @@ public class MatchRepository : IMatchRepository
                 s.IsHeadCoach AS CoachIsHeadCoach,
                 s.IsActive AS CoachIsActive
             FROM Matches m
-            LEFT JOIN StaffMembers s ON m.CoachId = s.Id";
+            LEFT JOIN StaffMembers s ON m.CoachId = s.Id
+            WHERE (@Search IS NULL OR m.Opponent LIKE '%' + @Search + '%' OR m.Competition LIKE '%' + @Search + '%')
+              AND (@IsPlayed IS NULL OR m.IsPlayed = @IsPlayed)
+              AND (@IsHomeGame IS NULL OR m.IsHomeGame = @IsHomeGame)
+              AND (@CoachId IS NULL OR m.CoachId = @CoachId)";
 
         await using var command = new SqlCommand(query, connection);
+        command.Parameters.AddWithValue("@Search", (object?)search ?? DBNull.Value);
+        command.Parameters.AddWithValue("@IsPlayed", (object?)isPlayed ?? DBNull.Value);
+        command.Parameters.AddWithValue("@IsHomeGame", (object?)isHomeGame ?? DBNull.Value);
+        command.Parameters.AddWithValue("@CoachId", (object?)coachId ?? DBNull.Value);
+
         await using var reader = await command.ExecuteReaderAsync();
 
         while (await reader.ReadAsync())
