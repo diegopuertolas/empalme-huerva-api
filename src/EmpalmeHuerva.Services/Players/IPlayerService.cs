@@ -4,7 +4,10 @@ namespace EmpalmeHuerva.Services.Players;
 
 public interface IPlayerService
 {
-    Task<IEnumerable<PlayerOutDto>> GetAllPlayers();
+    Task<IEnumerable<PlayerOutDto>> GetAllPlayers(
+        string? search = null,
+        int? positionId = null,
+        bool? isCaptain = null);
     Task<IEnumerable<PlayerOutDto>> GetPlayersByPositionId(int positionId);
     Task<PlayerOutDto?> GetPlayerById(int id);
     Task<PlayerOutDto> CreatePlayer(PlayerInDto playerInDto);
