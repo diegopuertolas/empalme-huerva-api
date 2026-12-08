@@ -22,9 +22,27 @@ public class MatchService : IMatchService
         _mapper = mapper;
     }
 
-    public async Task<IEnumerable<MatchOutDto>> GetAllMatches()
+    public async Task<IEnumerable<MatchOutDto>> GetAllMatches(
+        string? search = null,
+        bool? isPlayed = null,
+        bool? isHomeGame = null,
+        int? coachId = null)
     {
-        var matches = await _matchRepository.GetAllMatches();
+        if (coachId.HasValue && coachId.Value <= 0)
+            throw new ArgumentException("El ID de entrenador debe ser mayor que cero.");
+
+        var matches = await _matchRepository.GetAllMatches(search, isPlayed, isHomeGame, coachId);
+        return _mapper.Map<IEnumerable<MatchOutDto>>(matches);
+    }
+
+    public async Task<IEnumerable<MatchOutDto>> GetMatchesByCoachId(int coachId)
+    {
+        if (coachId <= 0) throw new ArgumentException("El ID debe ser mayor que cero.");
+
+        var coach = await _staffMemberRepository.GetStaffMemberById(coachId);
+        if (coach is null) throw new KeyNotFoundException($"No existe un miembro del staff con ID: {coachId}.");
+
+        var matches = await _matchRepository.GetMatchesByCoachId(coachId);
         return _mapper.Map<IEnumerable<MatchOutDto>>(matches);
     }
 

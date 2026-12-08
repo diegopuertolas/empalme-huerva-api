@@ -1,5 +1,7 @@
 using EmpalmeHuerva.Services.DTOs.Matches;
+using EmpalmeHuerva.Services.DTOs.PlayerMatchStats;
 using EmpalmeHuerva.Services.Matches;
+using EmpalmeHuerva.Services.PlayerMatchStats;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EmpalmeHuerva.Api.Controllers;
@@ -9,16 +11,29 @@ namespace EmpalmeHuerva.Api.Controllers;
 public class MatchController : ControllerBase
 {
     private readonly IMatchService _service;
+    private readonly IPlayerMatchStatService _statService;
 
-    public MatchController(IMatchService service)
+    public MatchController(IMatchService service, IPlayerMatchStatService statService)
     {
         _service = service;
+        _statService = statService;
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<MatchOutDto>>> GetAllMatches()
+    public async Task<ActionResult<IEnumerable<MatchOutDto>>> GetAllMatches(
+        [FromQuery] string? search = null,
+        [FromQuery] bool? isPlayed = null,
+        [FromQuery] bool? isHomeGame = null,
+        [FromQuery] int? coachId = null)
     {
-        return Ok(await _service.GetAllMatches());
+        try
+        {
+            return Ok(await _service.GetAllMatches(search, isPlayed, isHomeGame, coachId));
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 
     [HttpGet("{id}")]
@@ -35,6 +50,23 @@ public class MatchController : ControllerBase
         catch (ArgumentException ex)
         {
             return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    [HttpGet("{id}/stats")]
+    public async Task<ActionResult<IEnumerable<PlayerMatchStatOutDto>>> GetStatsByMatchId([FromRoute] int id)
+    {
+        try
+        {
+            return Ok(await _statService.GetStatsByMatchId(id));
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
         }
     }
 

@@ -22,9 +22,26 @@ public class PlayerService : IPlayerService
         _mapper = mapper;
     }
 
-    public async Task<IEnumerable<PlayerOutDto>> GetAllPlayers()
+    public async Task<IEnumerable<PlayerOutDto>> GetAllPlayers(
+        string? search = null,
+        int? positionId = null,
+        bool? isCaptain = null)
     {
-        var players = await _playerRepository.GetAllPlayers();
+        if (positionId.HasValue && positionId.Value <= 0)
+            throw new ArgumentException("El ID de posición debe ser mayor que cero.");
+
+        var players = await _playerRepository.GetAllPlayers(search, positionId, isCaptain);
+        return _mapper.Map<IEnumerable<PlayerOutDto>>(players);
+    }
+
+    public async Task<IEnumerable<PlayerOutDto>> GetPlayersByPositionId(int positionId)
+    {
+        if (positionId <= 0) throw new ArgumentException("El ID debe ser mayor que cero.");
+
+        var position = await _positionRepository.GetPositionById(positionId);
+        if (position is null) throw new KeyNotFoundException($"No existe una posición con ID: {positionId}.");
+
+        var players = await _playerRepository.GetPlayersByPositionId(positionId);
         return _mapper.Map<IEnumerable<PlayerOutDto>>(players);
     }
 

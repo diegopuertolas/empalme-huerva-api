@@ -13,7 +13,10 @@ public class PlayerRepository : IPlayerRepository
         _connectionFactory = connectionFactory;
     }
 
-    public async Task<IEnumerable<Player>> GetAllPlayers()
+    public async Task<IEnumerable<Player>> GetAllPlayers(
+        string? search = null,
+        int? positionId = null,
+        bool? isCaptain = null)
     {
         var players = new List<Player>();
 
@@ -31,9 +34,50 @@ public class PlayerRepository : IPlayerRepository
                 pos.Name AS PositionName,
                 pos.Abbreviation AS PositionAbbreviation
             FROM Players p
-            INNER JOIN Positions pos ON p.PositionId = pos.Id";
+            INNER JOIN Positions pos ON p.PositionId = pos.Id
+            WHERE (@Search IS NULL OR p.FirstName LIKE '%' + @Search + '%' OR p.LastName LIKE '%' + @Search + '%')
+              AND (@PositionId IS NULL OR p.PositionId = @PositionId)
+              AND (@IsCaptain IS NULL OR p.IsCaptain = @IsCaptain)";
 
         await using var command = new SqlCommand(query, connection);
+        command.Parameters.AddWithValue("@Search", (object?)search ?? DBNull.Value);
+        command.Parameters.AddWithValue("@PositionId", (object?)positionId ?? DBNull.Value);
+        command.Parameters.AddWithValue("@IsCaptain", (object?)isCaptain ?? DBNull.Value);
+
+        await using var reader = await command.ExecuteReaderAsync();
+
+        while (await reader.ReadAsync())
+        {
+            players.Add(MapPlayer(reader));
+        }
+
+        return players;
+    }
+
+    public async Task<IEnumerable<Player>> GetPlayersByPositionId(int positionId)
+    {
+        var players = new List<Player>();
+
+        await using var connection = await _connectionFactory.CreateOpenConnection();
+
+        string query = @"
+            SELECT
+                p.Id,
+                p.FirstName,
+                p.LastName,
+                p.Nickname,
+                p.JerseyNumber,
+                p.IsCaptain,
+                p.PositionId,
+                pos.Name AS PositionName,
+                pos.Abbreviation AS PositionAbbreviation
+            FROM Players p
+            INNER JOIN Positions pos ON p.PositionId = pos.Id
+            WHERE p.PositionId = @PositionId";
+
+        await using var command = new SqlCommand(query, connection);
+        command.Parameters.AddWithValue("@PositionId", positionId);
+
         await using var reader = await command.ExecuteReaderAsync();
 
         while (await reader.ReadAsync())

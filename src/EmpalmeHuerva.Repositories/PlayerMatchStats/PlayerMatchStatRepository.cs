@@ -50,6 +50,86 @@ public class PlayerMatchStatRepository : IPlayerMatchStatRepository
         return stats;
     }
 
+    public async Task<IEnumerable<PlayerMatchStat>> GetStatsByPlayerId(int playerId)
+    {
+        var stats = new List<PlayerMatchStat>();
+
+        await using var connection = await _connectionFactory.CreateOpenConnection();
+
+        string query = @"
+            SELECT
+                pms.Id,
+                pms.MinutesPlayed,
+                pms.Goals,
+                pms.Assists,
+                pms.YellowCards,
+                pms.WasStarter,
+                pms.Rating,
+                pms.PlayerId,
+                pms.MatchId,
+                p.FirstName AS PlayerFirstName,
+                p.LastName AS PlayerLastName,
+                p.JerseyNumber AS PlayerJerseyNumber,
+                m.Opponent AS MatchOpponent,
+                m.MatchDate AS MatchDate
+            FROM PlayerMatchStats pms
+            INNER JOIN Players p ON pms.PlayerId = p.Id
+            INNER JOIN Matches m ON pms.MatchId = m.Id
+            WHERE pms.PlayerId = @PlayerId";
+
+        await using var command = new SqlCommand(query, connection);
+        command.Parameters.AddWithValue("@PlayerId", playerId);
+
+        await using var reader = await command.ExecuteReaderAsync();
+
+        while (await reader.ReadAsync())
+        {
+            stats.Add(MapPlayerMatchStat(reader));
+        }
+
+        return stats;
+    }
+
+    public async Task<IEnumerable<PlayerMatchStat>> GetStatsByMatchId(int matchId)
+    {
+        var stats = new List<PlayerMatchStat>();
+
+        await using var connection = await _connectionFactory.CreateOpenConnection();
+
+        string query = @"
+            SELECT
+                pms.Id,
+                pms.MinutesPlayed,
+                pms.Goals,
+                pms.Assists,
+                pms.YellowCards,
+                pms.WasStarter,
+                pms.Rating,
+                pms.PlayerId,
+                pms.MatchId,
+                p.FirstName AS PlayerFirstName,
+                p.LastName AS PlayerLastName,
+                p.JerseyNumber AS PlayerJerseyNumber,
+                m.Opponent AS MatchOpponent,
+                m.MatchDate AS MatchDate
+            FROM PlayerMatchStats pms
+            INNER JOIN Players p ON pms.PlayerId = p.Id
+            INNER JOIN Matches m ON pms.MatchId = m.Id
+            WHERE pms.MatchId = @MatchId";
+
+        await using var command = new SqlCommand(query, connection);
+        command.Parameters.AddWithValue("@MatchId", matchId);
+
+        await using var reader = await command.ExecuteReaderAsync();
+
+        while (await reader.ReadAsync())
+        {
+            stats.Add(MapPlayerMatchStat(reader));
+        }
+
+        return stats;
+    }
+
     public async Task<PlayerMatchStat?> GetPlayerMatchStatById(int id)
     {
         await using var connection = await _connectionFactory.CreateOpenConnection();

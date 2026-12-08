@@ -1,4 +1,6 @@
+using EmpalmeHuerva.Services.DTOs.Players;
 using EmpalmeHuerva.Services.DTOs.Positions;
+using EmpalmeHuerva.Services.Players;
 using EmpalmeHuerva.Services.Positions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
@@ -10,10 +12,12 @@ namespace EmpalmeHuerva.Api.Controllers;
 public class PositionController : ControllerBase
 {
     private readonly IPositionService _service;
+    private readonly IPlayerService _playerService;
 
-    public PositionController(IPositionService service)
+    public PositionController(IPositionService service, IPlayerService playerService)
     {
         _service = service;
+        _playerService = playerService;
     }
 
     [HttpGet]
@@ -37,6 +41,23 @@ public class PositionController : ControllerBase
         {
             return BadRequest(new { message = ex.Message });
         }    
+    }
+
+    [HttpGet("{id}/players")]
+    public async Task<ActionResult<IEnumerable<PlayerOutDto>>> GetPlayersByPositionId([FromRoute] int id)
+    {
+        try
+        {
+            return Ok(await _playerService.GetPlayersByPositionId(id));
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
     }
 
     [HttpPost]
