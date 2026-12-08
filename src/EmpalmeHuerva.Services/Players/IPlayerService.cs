@@ -7,7 +7,9 @@ public interface IPlayerService
     Task<IEnumerable<PlayerOutDto>> GetAllPlayers(
         string? search = null,
         int? positionId = null,
-        bool? isCaptain = null);
+        bool? isCaptain = null,
+        string? orderBy = null,
+        bool desc = false);
     Task<IEnumerable<PlayerOutDto>> GetPlayersByPositionId(int positionId);
     Task<PlayerOutDto?> GetPlayerById(int id);
     Task<PlayerOutDto> CreatePlayer(PlayerInDto playerInDto);

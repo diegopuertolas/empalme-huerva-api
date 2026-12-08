@@ -24,11 +24,13 @@ public class PlayerController : ControllerBase
     public async Task<ActionResult<IEnumerable<PlayerOutDto>>> GetAllPlayers(
         [FromQuery] string? search = null,
         [FromQuery] int? positionId = null,
-        [FromQuery] bool? isCaptain = null)
+        [FromQuery] bool? isCaptain = null,
+        [FromQuery] string? orderBy = null,
+        [FromQuery] bool desc = false)
     {
         try
         {
-            return Ok(await _service.GetAllPlayers(search, positionId, isCaptain));
+            return Ok(await _service.GetAllPlayers(search, positionId, isCaptain, orderBy, desc));
         }
         catch (ArgumentException ex)
         {
