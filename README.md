@@ -96,7 +96,7 @@ Ejecuta los scripts SQL contra `localhost,6009` en orden:
 
 ### 5. Ejecutar el cliente de consola (Spectre.Console)
 ```bash
-docker compose run --rm --build cli
+docker compose run --rm cli
 ```
 
 ---
